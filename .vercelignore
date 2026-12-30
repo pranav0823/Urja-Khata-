@@ -1,0 +1,7 @@
+/engine/
+/tests/
+/data/
+/docs/
+/edge/
+/requirements.txt
+*.ipynb

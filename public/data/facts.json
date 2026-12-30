@@ -1,0 +1,91 @@
+{
+ "plant": "Simulated 500 kg, 550 kW induction-furnace foundry in Rajkot melting about 1,500 t of liquid metal a year (demo data)",
+ "tariff_rs_per_kwh_normal_peak_solar": [
+  7.95,
+  8.93,
+  7.26
+ ],
+ "peak_hours": "07:00 to 11:00 and 18:00 to 22:00",
+ "solar_hours": "11:00 to 17:00",
+ "furnace_kwh_per_liquid_tonne_baseline_now": [
+  650,
+  610
+ ],
+ "plant_kwh_per_good_tonne_baseline_now": [
+  1180,
+  1084
+ ],
+ "rs_per_good_tonne_baseline_now": [
+  9460,
+  8342
+ ],
+ "peak_hour_share_percent_baseline_now": [
+  41,
+  14
+ ],
+ "holding_minutes_baseline_now": [
+  17.8,
+  7.7
+ ],
+ "superheat_c_baseline_now": [
+  24.6,
+  11.9
+ ],
+ "compressor_kwh_per_day_baseline_now": [
+  257,
+  156
+ ],
+ "annual_saving_rs_lakh_full_adoption": 9.7,
+ "annual_saving_rs_lakh_typical_p10_p50_p90": [
+  4.53,
+  6.34,
+  8.07
+ ],
+ "annual_saving_mwh_full_adoption": 95.4,
+ "annual_co2_avoided_t_full_adoption": 64.4,
+ "kit_cost_rs_lakh_range": [
+  1.15,
+  1.98
+ ],
+ "payback_months_typical": 3.4,
+ "payback_months_worst_case": 10.3,
+ "drift_alarm": "Lining fault injected on day 58; alarm on heat D60-H02, 22 heats later; relined day 63",
+ "drift_false_alarm_percent_of_months": 3,
+ "ipmvp_option_b_saving_kwh_and_90pc_band": [
+  11613,
+  11203,
+  12023
+ ],
+ "cbam_embedded_tco2_per_t": 0.776,
+ "scope12_tco2_per_good_t_baseline_now": [
+  0.81,
+  0.745
+ ],
+ "cbam_scope": "CN 7326, 7318, 7307, 7303 are in CBAM today; plain castings CN 7325 are not",
+ "worst_heat_last_7_days": {
+  "id": "D86-H01",
+  "kwh_per_t": 734,
+  "holding_min": 11.8,
+  "superheat_c": 14.9
+ },
+ "model_typical_kwh_per_t": 631.27,
+ "model_cv_error_kwh_per_t": 7.43,
+ "next_7_days_furnace_kwh": [
+  2747,
+  3053,
+  2747,
+  3358,
+  3053,
+  3358,
+  3053
+ ],
+ "next_7_days_plant_cost_rs": [
+  24949,
+  27721,
+  24949,
+  30493,
+  27721,
+  30493,
+  27721
+ ]
+}

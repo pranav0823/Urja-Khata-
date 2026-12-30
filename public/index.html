@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* links to the working app from before it moved to /app */if(/^#(overview|plant|briefing|ai|carbon|drift|feasibility|machines|method|planner|proof|stress|demo)(\/|$)/.test(location.hash))location.replace("app.html"+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UrjaKhata: energy and carbon ledger for small foundries</title>
+<meta name="description" content="UrjaKhata turns three meters and a WhatsApp heat log into rupee savings, carbon data and verified proof for small foundries. Product tour, working prototype and evidence.">
+<meta name="claude:search" content="A scroll-driven 3D product film for UrjaKhata, an energy and carbon ledger for small induction-furnace foundries. One continuous camera shot goes from the foundry gate at night, past the pouring furnace, along the power cable to a wall-mounted meter box that comes apart, into the office at dawn and through the monitor, where six ledger screens unlock. A power bill then breaks into 290 heats, followed by specifications and prices.">
+<link rel="preload" href="tour/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315181a'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-8z' fill='%23f2590d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tour/site.css">
+</head>
+<body>
+
+<header class="top" id="nav">
+  <b>UrjaKhata</b>
+  <nav aria-label="Page"><a href="#box">The box</a><a href="#ledger">The ledger</a><a href="#why">Problem</a><a href="#how">How it works</a><a href="#specs">Specs</a><a href="#tests">Results</a><a href="#plan">Plan</a></nav>
+  <a class="btn" href="app.html#plant">Open the app</a>
+</header>
+
+<!-- The film: a fixed stage, with a tall empty track that supplies the scroll -->
+<div id="stage" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+  <div id="screen"><div id="reel"></div></div>
+</div>
+
+<div id="hud">
+  <div id="cap" aria-live="off"></div>
+  <div id="clock"><span id="ctime">22:00</span><small id="cplace">The gate</small></div>
+  <div id="cue"><i></i>Scroll to walk in</div>
+  <div id="chap"><h2>The ledger <em>unlocks</em></h2><ol id="locks"></ol><div id="chapText"></div></div>
+</div>
+
+<main>
+  <div id="track"><span id="box" class="anchor"></span><span id="ledger" class="anchor"></span></div>
+
+  <!-- Shown in place of the film when motion is reduced or 3D is unavailable -->
+  <section id="static" hidden></section>
+
+  <section id="numbers" aria-labelledby="billH">
+    <div class="pin" id="pin">
+      <div class="headline" id="headline"><h2 id="billH">Now read the bill, <em>heat by heat</em></h2><p>One foundry, one month, one power bill.</p><i class="wire0" id="wire0"></i></div>
+      <div id="steps"></div>
+      <canvas id="chart" role="img" aria-label="A power bill of Rs 6.79 lakh splits into 290 heats of November, 29 of them started in peak hours, then becomes a 90-day line of energy per tonne that falls from 650 to about 610 kWh"></canvas>
+      <p class="src">Simulated sample foundry, Rajkot: 500 kg furnace, 90 days, 901 heats</p>
+    </div>
+  </section>
+
+  <div id="after">
+    <i id="rail" aria-hidden="true"><b></b></i>
+    <section class="stats" aria-label="Results"><div class="wrap">
+      <div class="s1"><strong>−6.2%</strong><span>furnace energy per tonne of liquid metal, 650 down to 610 kWh</span></div>
+      <div><strong><small>Rs</small> 6.3 <small>lakh</small></strong><span>saved in a typical year, the middle of 1,000 runs with partial adoption</span></div>
+      <div><strong>3.4 <small>months</small></strong><span>to pay back the box; 98% of runs take under six</span></div>
+      <div><strong>14%</strong><span>of plant energy used in peak hours, down from 41%</span></div>
+      <p class="src">Simulated on a 90-day digital twin of a 1,500 t a year Rajkot foundry, calibrated to BEE foundry studies and the FY 2026-27 Gujarat tariff. With every action followed every day, the saving reaches Rs 9.7 lakh.</p>
+    </div></section>
+
+    <section class="block" id="why" aria-labelledby="whyH"><div class="wrap">
+      <h2 id="whyH">Why small foundries <em>overpay</em></h2>
+      <p class="lead">India has over 4,500 foundries and about 90% are small or medium. The owner sees one power bill a month, so nobody knows which heat, machine or shift wasted the money.</p>
+      <div class="rows"><div><b>Energy</b><strong>600 to 750 kWh to melt a tonne</strong><span>The theoretical need is about 396 kWh (BEE). Long holding, extra superheat and an open lid all widen the gap.</span></div><div><b>Tariff</b><strong>Rs 8.93 a unit at peak, Rs 7.26 in solar hours</strong><span>Gujarat HT, FY 2026-27, with surcharge and duty, above 500 kVA. Melt timing now has a price that no one is measuring.</span></div><div><b>Carbon data</b><strong>EU importers need supplier figures</strong><span>For in-scope iron and steel goods, missing data means default values with a 10% mark-up in 2026, 20% in 2027 and 30% from 2028.</span></div><div><b>Finance</b><strong>Subsidised loans ask for proof</strong><span>ADEETIE wants an energy audit before and verified savings after. A small foundry has no baseline to show.</span></div></div>
+    </div></section>
+
+    <section class="block" id="how" aria-labelledby="howH"><div class="wrap">
+      <h2 id="howH">How it <em>works</em></h2>
+      <p class="lead">Three Schneider Electric meters and a WhatsApp heat log become one ledger. It gives rupees to the owner, carbon data to the buyer and verified savings to the lender.</p>
+      <ol class="flow">
+        <li><b>Measure</b><span>EasyLogic meters on the incomer, the furnace and the compressor. The supervisor logs each heat on a phone.</span></li>
+        <li><b>Collect</b><span>EcoStruxure Panel Server reads the meters over Modbus and sends the data out over HTTPS.</span></li>
+        <li><b>Understand</b><span>The ledger costs every heat, explains it, spots equipment drift and plans tomorrow's melts.</span></li>
+        <li><b>Act</b><span>At 7:30 am the owner gets three actions priced in rupees, in English or Hindi.</span></li>
+      </ol>
+      <h3>What it does for Smart Manufacturing</h3>
+      <div class="rows"><div><b>Energy management</b><strong>Every heat has a cost</strong><span>kWh per liquid tonne and per good tonne, on the real Gujarat tariff. <a class="go" href="app.html#briefing">See the briefing</a></span></div><div><b>Predictive maintenance</b><strong>Drift alarm</strong><span>Separates equipment wear from operator habits. It caught a hidden lining fault 22 heats after it began. <a class="go" href="app.html#drift">See the alarm</a></span></div><div><b>Process optimisation</b><strong>Melt planner</strong><span>Moves melts out of peak hours with the same daily output, one furnace and safe shift limits. <a class="go" href="app.html#planner">See the plan</a></span></div><div><b>Explainable AI</b><strong>Why this heat used more</strong><span>A model learnt from the heat log explains 95.5% of the variation, in kWh and rupees, and answers questions by text or voice. <a class="go" href="app.html#ai">Ask it</a></span></div><div><b>Machine split</b><strong>Six machines, no extra meters</strong><span>Machine learning plus physics rules, with a confidence level on every estimate. <a class="go" href="app.html#machines">See the split</a></span></div><div><b>Carbon passport</b><strong>Emissions per shipment</strong><span>Direct and pig-iron emissions on the EU CBAM boundary, electricity shown separately, with CSV export. <a class="go" href="app.html#carbon">See the passport</a></span></div><div><b>Savings proof</b><strong>Verified, with error bands</strong><span>IPMVP Options B and C with ASHRAE Guideline 14 uncertainty. <a class="go" href="app.html#proof">See the proof</a></span></div></div>
+      <p class="status"><b>Use it on your own plant.</b> My plant takes a foundry's own tariff and heats, by phone entry or CSV. Data stays in the browser and it works offline. <a class="go" href="app.html#plant">Open My plant</a></p>
+    </div></section>
+
+    <section id="specs" aria-labelledby="spH"><div class="wrap">
+      <h2 id="spH">What is <em>in the box</em></h2>
+      <p class="lead">For one foundry with a 500 kg, 550 kW induction furnace on a 415 V supply. Meter figures come from Schneider Electric datasheets. The box is a concept design.</p>
+      <div class="rows" id="rows"></div>
+      <h3>Parts and prices</h3>
+      <table class="bom"><thead><tr><th>Part</th><th>Qty</th><th>Job</th><th>Price in India</th></tr></thead><tbody>
+        <tr><td>EasyLogic PM2230</td><td>1</td><td>Furnace energy, heat by heat</td><td>About Rs 25,000 street, Rs 39,369 list</td></tr>
+        <tr><td>EasyLogic PM2220</td><td>2</td><td>Incomer and air compressor</td><td>Rs 17,936 to 31,000 each</td></tr>
+        <tr><td>Panel Server PAS600</td><td>1</td><td>Gateway, publishes over HTTPS</td><td>Rs 22,000 to 23,180</td></tr>
+        <tr><td>CTs, 4G router, enclosure, wiring</td><td>1 set</td><td>Fitted by a licensed electrician</td><td>In the total below</td></tr>
+        <tr class="tot"><td>UrjaKhata Box, installed</td><td></td><td></td><td>Rs 1.15 to 1.98 lakh (estimate)</td></tr>
+      </tbody></table>
+      <p class="status"><b>Where it stands.</b> The software is live and runs on a foundry's own heat log. The box has not been built: every part is off the shelf, and a bench test with one meter comes next.</p>
+    </div></section>
+    <section class="block" id="tests" aria-labelledby="testsH"><div class="wrap">
+      <h2 id="testsH">What we <em>tested</em></h2>
+      <p class="lead">A 90-day simulation: 28 days of baseline, then the owner follows the briefings. These figures assume all the advice is followed. Output and rejects are held, so savings cannot come from making less.</p>
+      <div class="scroll"><table class="info "><thead><tr><th>Measure</th><th>Before</th><th>With UrjaKhata</th><th>Change</th></tr></thead><tbody><tr><td>Furnace energy, kWh per liquid tonne</td><td>650</td><td>610</td><td>−6.2%</td></tr><tr><td>Plant energy, kWh per good tonne</td><td>1,180</td><td>1,084</td><td>−8.1%</td></tr><tr><td>Energy cost, Rs per good tonne</td><td>9,460</td><td>8,342</td><td>−11.8%</td></tr><tr><td>Scope 1 and 2, tCO2 per good tonne</td><td>0.810</td><td>0.745</td><td>−8.0%</td></tr><tr><td>Energy used in peak hours</td><td>41%</td><td>14%</td><td></td></tr><tr><td>Casting rejects</td><td>5.0%</td><td>5.0%</td><td>held</td></tr></tbody></table></div>
+      <h3>Then we tried to break it</h3>
+      <div class="rows"><div><b>1,000 runs, partial adoption</b><strong>Rs 4.5 to 8.1 lakh a year</strong><span>The typical case is Rs 6.3 lakh. With every input at its worst it is Rs 2.7 lakh, with payback in 10 months. <a class="go" href="app.html#stress">See the stress tests</a></span></div><div><b>Drift alarm, 400 plant-months a case</b><strong>False alarms in 3% of months</strong><span>Faults of 2%, 5% and 10% were caught in every run, after a median of 53, 29 and 18 heats.</span></div><div><b>Real factory data</b><strong>1.2 to 4.0% weekly error</strong><span>The machine split on a public dataset from a feed factory in Brazil: 6 of 8 estimates were high confidence.</span></div><div><b>Software</b><strong>25 automated tests</strong><span>They include checks that the browser gives the same results as the Python research code.</span></div></div>
+      <p class="status"><b>What is not proven yet.</b> No real foundry has used it and no real meter data has passed through it. In the field we expect smaller, noisier gains of 5 to 8% on furnace energy, to be measured in a three-foundry pilot.</p>
+    </div></section>
+
+    <section class="block" id="plan" aria-labelledby="planH"><div class="wrap">
+      <h2 id="planH">From one foundry to <em>300</em></h2>
+      <p class="lead">The plan is to sell through Schneider Electric's partner network, below EcoStruxure's usual customer size. Plants that outgrow it move up with a clean metered history.</p>
+      <div class="rows"><div><b>January 2027</b><strong>Bench test</strong><span>One EasyLogic meter on a lab load, then the Panel Server, with dealer quotes for the kit.</span></div><div><b>January to April 2027</b><strong>Three Rajkot foundries</strong><span>Check the machine split with clamp-on meters and issue the first verified savings report. About Rs 5 to 7 lakh.</span></div><div><b>May to December 2027</b><strong>30 plants</strong><span>Rajkot, Belgaum and Coimbatore clusters, with WhatsApp delivery and bill scanning.</span></div><div><b>2028</b><strong>300 plants</strong><span>Carbon passport for exporters. Forging, ceramics and textiles follow from 2029.</span></div></div>
+      <h3>What it costs the foundry</h3>
+      <div class="rows"><div><b>Box</b><strong>Rs 1.15 to 1.98 lakh, once</strong><span>Sold at cost or leased.</span></div><div><b>Ledger</b><strong>Rs 1,500 to 2,500 a month</strong><span>Proposed price, to be tested in the pilot.</span></div><div><b>Carbon passport</b><strong>Rs 5,000 to 10,000 a month</strong><span>Only for exporters and suppliers whose buyers ask for carbon data.</span></div><div><b>Verified savings record</b><strong>A fee per project</strong><span>For foundries taking an efficiency loan for a bigger upgrade.</span></div></div>
+      <h3>Impact at 300 foundries</h3>
+      <div class="rows"><div><b>Electricity</b><strong>About 18 GWh saved a year</strong><span>Projected from the typical simulated case.</span></div><div><b>Carbon</b><strong>About 12,300 tCO2 avoided a year</strong><span>At the CEA grid factor of 0.675 tCO2 per MWh.</span></div><div><b>Money</b><strong>About Rs 19 crore a year</strong><span>Kept by small foundry owners.</span></div></div>
+    </div></section>
+
+    <section class="block" id="sources" aria-labelledby="srcH"><div class="wrap">
+      <h2 id="srcH">Where the numbers <em>come from</em></h2>
+      <p class="lead">The plant is simulated and the inputs are published. The app lists every parameter and assumption. <a class="go" href="app.html#method">See all sources</a></p>
+      <div class="rows"><div><b>Foundry energy</b><strong>BEE and SAMEEEKSHA</strong><span>BEE Best Operating Practices (Belgaum), BEE Foundry Sector Energy Mapping, SAMEEEKSHA Rajkot cluster profile.</span></div><div><b>Tariff</b><strong>GERC, PGVCL HTP-I, FY 2026-27</strong><span>The 3.99% fuel surcharge is from a press report and is unconfirmed.</span></div><div><b>Carbon</b><strong>CEA v22.0 and EU CBAM rules</strong><span>Pig iron uses the EU default for India, 2.53 tCO2 per tonne before mark-up, until the supplier gives a figure. Plain castings are not in CBAM scope today.</span></div><div><b>Machine split</b><strong>IMDELD public dataset</strong><span>IEEE DataPort, 2018, DOI 10.21227/cg5v-dk02.</span></div><div><b>Assumptions</b><strong>Yield 70%, rejects 5%</strong><span>LPG use and compressed-air leaks are also assumed, and labelled in the app.</span></div></div>
+    </div></section>
+  </div>
+
+  <!-- The page lifts away and the foundry is still there, now in the morning -->
+  <section id="outro" aria-labelledby="endH">
+    <div class="endcard"><h2 id="endH">Lower kWh per good tonne, <em>and the proof</em></h2>
+      <p>Try the working ledger on the sample foundry, or on your own heat log.</p>
+      <div><a class="btn fill" href="app.html#plant">Open My plant</a><a class="btn" href="app.html#demo">Play the guided demo</a></div>
+      <footer>UrjaKhata, Yuva Yodha Energy Tech Hackathon 2026, Challenge 4: Smart Manufacturing. Rathod Pranav Bandu, IIM Bodh Gaya.<br>Plant results are simulated. Schneider Electric, EasyLogic and EcoStruxure are the names of parts used; UrjaKhata is an independent student project.</footer></div>
+  </section>
+</main>
+
+<script src="tour/vendor/three-0.159.0.min.js"></script>
+<script src="tour/vendor/lenis-1.1.13.min.js"></script>
+<script src="tour/js/data.js"></script>
+<script src="tour/js/film.js"></script>
+<script src="tour/js/page.js"></script>
+</body>
+</html>
